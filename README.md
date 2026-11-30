@@ -1,4 +1,7 @@
-![banner](https://raw.githubusercontent.com/uloco/theme-bluloco-dark/main/banner.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/uloco/bluloco-visual-studio/main/screenshots/banner-dark.png">
+  <img alt="Bluloco theme" src="https://raw.githubusercontent.com/uloco/bluloco-visual-studio/main/screenshots/banner-light.png">
+</picture>
 
 # Bluloco Theme for Visual Studio
 
