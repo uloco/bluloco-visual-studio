@@ -3,14 +3,18 @@ name: Release
 on:
   push:
     tags: ['v*']
-
-permissions:
-  contents: write
-  id-token: write
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release to publish to the Marketplace
+        required: true
 
 jobs:
   release:
+    if: github.event_name == 'push'
     runs-on: windows-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v5
 
@@ -48,9 +52,28 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release create $env:GITHUB_REF_NAME BlulocoTheme.vsix --title $env:GITHUB_REF_NAME --notes-file CHANGELOG.md
 
+  publish:
+    needs: release
+    if: ${{ !cancelled() && needs.release.result != 'failure' }}
+    runs-on: windows-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: microsoft/setup-msbuild@v2
+
+      - name: Restore VsixPublisher
+        run: msbuild src/BlulocoTheme.csproj -t:Restore -v:m
+
+      - name: Download release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: gh release download $env:TAG --pattern BlulocoTheme.vsix
+
       - name: Publish to the Marketplace
         shell: pwsh
-        run: |
-          $publisher = Get-ChildItem "$env:USERPROFILE/.nuget/packages/microsoft.vssdk.buildtools" -Recurse -Filter VsixPublisher.exe | Select-Object -First 1
-          & $publisher.FullName publish -payload BlulocoTheme.vsix -publishManifest publishManifest.json -oidc
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        run: ./scripts/publish.ps1
