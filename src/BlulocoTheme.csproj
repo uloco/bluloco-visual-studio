@@ -7,6 +7,7 @@
     <IncludeAssemblyInVSIXContainer>false</IncludeAssemblyInVSIXContainer>
     <IncludeDebugSymbolsInVSIXContainer>false</IncludeDebugSymbolsInVSIXContainer>
     <DeployExtension Condition="'$(BuildingInsideVisualStudio)' != 'true'">false</DeployExtension>
+    <LicenseDir>$(MSBuildProjectDirectory)\obj\license\</LicenseDir>
   </PropertyGroup>
 
   <ItemGroup>
@@ -19,9 +20,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="..\LICENSE" Link="Resources\LICENSE.txt" IncludeInVSIX="true" />
-    <Content Include="..\data\theme-converter\LICENSE" Link="Resources\THIRD-PARTY-LICENSE.txt" IncludeInVSIX="true" />
+    <Content Include="$(LicenseDir)LICENSE.txt;$(LicenseDir)THIRD-PARTY-LICENSE.txt" IncludeInVSIX="true" VSIXSubPath="Resources" Visible="false" />
     <Content Include="Resources\Icon.png" IncludeInVSIX="true" />
     <Content Include="Resources\Preview.png" IncludeInVSIX="true" />
   </ItemGroup>
+  <!-- The VSSDK ignores Link, so renaming needs real copies. -->
+  <Target Name="CopyLicenses" BeforeTargets="BeforeBuild">
+    <Copy SourceFiles="..\LICENSE;..\data\theme-converter\LICENSE" DestinationFiles="$(LicenseDir)LICENSE.txt;$(LicenseDir)THIRD-PARTY-LICENSE.txt" />
+  </Target>
 </Project>
