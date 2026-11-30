@@ -1,3 +1,5 @@
+![banner](https://raw.githubusercontent.com/uloco/theme-bluloco-dark/main/banner.png)
+
 # Bluloco Theme for Visual Studio
 
 A fancy but yet sophisticated designer color theme for Visual Studio, in dark and light.
@@ -10,6 +12,18 @@ Ported from the VS Code themes
 
 Install the extension, restart Visual Studio and pick **Bluloco Dark** or **Bluloco Light** under
 **Tools > Theme**.
+
+Made for Visual Studio 2026. It also installs on Visual Studio 2022, but hasn't been tested there.
+
+## Screenshots
+
+### Bluloco Dark
+
+![Bluloco Dark](https://raw.githubusercontent.com/uloco/bluloco-visual-studio/main/screenshots/dark.png)
+
+### Bluloco Light
+
+![Bluloco Light](https://raw.githubusercontent.com/uloco/bluloco-visual-studio/main/screenshots/light.png)
 
 ## Syntax palette
 
