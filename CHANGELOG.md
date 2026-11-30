@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- New banner and icon for both themes
+
 ## 0.1.1
 
 - Use the Marketplace publisher name as author
