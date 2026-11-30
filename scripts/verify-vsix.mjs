@@ -53,6 +53,10 @@ for (const file of pkgdefs) {
 }
 
 const errors = []
+const manifest = readText(join(dir, 'extension.vsixmanifest'))
+const assets = [...manifest.matchAll(/<Asset [^>]*Path="([^"]+)"/g)].map((m) => m[1])
+for (const file of pkgdefs) if (!assets.includes(file)) errors.push(`${file} is not registered as an asset`)
+for (const path of assets) if (!pkgdefs.includes(path)) errors.push(`asset ${path} is not in the VSIX`)
 let checked = 0
 for (const variant of variants) {
   for (const [category, tokens] of Object.entries(buildTheme(loadSource(variant)))) {
