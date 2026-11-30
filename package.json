@@ -1,0 +1,12 @@
+{
+  "name": "bluloco-visual-studio",
+  "private": true,
+  "type": "module",
+  "license": "LGPL-3.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "sync": "node scripts/sync.mjs && npm run generate",
+    "generate": "node scripts/generate.mjs",
+    "test": "node --test"
+  }
+}
