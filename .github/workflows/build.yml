@@ -37,6 +37,17 @@ jobs:
           Get-ChildItem "$env:RUNNER_TEMP/vsix" -Recurse -File | Select-Object FullName, Length | Format-Table -AutoSize
           node scripts/verify-vsix.mjs "$env:RUNNER_TEMP/vsix"
 
+      - name: Install into Visual Studio
+        shell: pwsh
+        run: |
+          $vsix = (Get-ChildItem src/bin -Recurse -Filter *.vsix).FullName
+          $vs = & "${env:ProgramFiles(x86)}/Microsoft Visual Studio/Installer/vswhere.exe" -latest -property installationPath
+          $install = Start-Process "$vs/Common7/IDE/VSIXInstaller.exe" -ArgumentList '/quiet', "`"$vsix`"" -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "VSIXInstaller exited with $($install.ExitCode)" }
+          $found = Get-ChildItem "$env:LOCALAPPDATA/Microsoft/VisualStudio" -Recurse -Filter 'Bluloco*.pkgdef'
+          $found.FullName
+          if ($found.Count -ne 2) { throw "Expected two installed themes, found $($found.Count)" }
+
       - uses: actions/upload-artifact@v4
         with:
           name: BlulocoTheme
