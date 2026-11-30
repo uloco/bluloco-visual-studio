@@ -1,0 +1,56 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Check that the tag matches the manifest
+        shell: pwsh
+        run: |
+          [xml]$manifest = Get-Content src/source.extension.vsixmanifest
+          $version = $manifest.PackageManifest.Metadata.Identity.Version
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME does not match version $version" }
+
+      - name: Test
+        run: npm test
+
+      - uses: microsoft/setup-msbuild@v2
+
+      - name: Build VSIX
+        run: msbuild src/BlulocoTheme.csproj -restore -v:m -p:Configuration=Release
+
+      - name: Verify compiled colors
+        shell: pwsh
+        run: |
+          $vsix = (Get-ChildItem src/bin -Recurse -Filter *.vsix).FullName
+          Copy-Item $vsix BlulocoTheme.vsix
+          Copy-Item $vsix "$env:RUNNER_TEMP/vsix.zip"
+          Expand-Archive "$env:RUNNER_TEMP/vsix.zip" "$env:RUNNER_TEMP/vsix"
+          node scripts/verify-vsix.mjs "$env:RUNNER_TEMP/vsix"
+
+      - name: Create GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME BlulocoTheme.vsix --title $env:GITHUB_REF_NAME --notes-file CHANGELOG.md
+
+      - name: Publish to the Marketplace
+        shell: pwsh
+        run: |
+          $publisher = Get-ChildItem "$env:USERPROFILE/.nuget/packages/microsoft.vssdk.buildtools" -Recurse -Filter VsixPublisher.exe | Select-Object -First 1
+          & $publisher.FullName publish -payload BlulocoTheme.vsix -publishManifest publishManifest.json -oidc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
