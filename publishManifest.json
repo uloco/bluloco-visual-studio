@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json.schemastore.org/vsix-publish",
+  "categories": ["other"],
+  "identity": {
+    "internalName": "bluloco-visual-studio",
+    "tags": ["theme", "color", "dark", "light"]
+  },
+  "overview": "README.md",
+  "priceCategory": "free",
+  "private": false,
+  "publisher": "uloco",
+  "qna": true,
+  "repo": "https://github.com/uloco/bluloco-visual-studio"
+}
