@@ -57,7 +57,10 @@ export function buildTheme(theme) {
     return parse(value)
   }
   // Legacy and editor colors ignore alpha, so bake in what VS Code would show.
-  const opaque = (ref, opacity = 1) => toArgb(flatten(required(ref), required(baseFor(ref)), opacity))
+  const opaque = (ref, opacity = 1, alpha = 1) => {
+    const color = required(ref)
+    return toArgb(flatten({ ...color, a: color.a * alpha }, required(baseFor(ref)), opacity))
+  }
   const set = (category, token, aspect, value) => {
     const colors = (result[category] ??= {})
     ;(colors[token] ??= {})[aspect] = value
@@ -74,8 +77,8 @@ export function buildTheme(theme) {
 
   for (const mapping of [legacy.overrides, editor]) {
     for (const [category, tokens] of Object.entries(mapping)) {
-      for (const [token, { bg, fg, bgOpacity }] of Object.entries(tokens)) {
-        if (bg) set(category, token, 'bg', opaque(bg, bgOpacity))
+      for (const [token, { bg, fg, bgOpacity, bgAlpha }] of Object.entries(tokens)) {
+        if (bg) set(category, token, 'bg', opaque(bg, bgOpacity, bgAlpha))
         if (fg) set(category, token, 'fg', opaque(fg))
       }
     }

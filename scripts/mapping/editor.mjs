@@ -66,7 +66,8 @@ const mefItems = {
   ...fg('editorLink.activeForeground', ['urlformat', 'NavigableSymbolFormat']),
   ...fg('editorCursor.foreground', ['Caret', 'Caret (Primary)', 'Caret (Secondary)', 'OverviewMarginCaret']),
   ...bg('editorIndentGuide.background1', ['Block Structure Adornments']),
-  'CurrentLineActiveFormat': { bg: 'editor.lineHighlightBackground', bgOpacity: 0.25, fg: 'editor.lineHighlightBackground' },
+  // 0.15 is measured in Visual Studio 2026.
+  'CurrentLineActiveFormat': { bg: 'editor.lineHighlightBackground', bgOpacity: 0.15, fg: 'editor.lineHighlightBackground' },
   'brace matching': { bg: 'editor.background', fg: 'editorBracketMatch.border' },
   'MarkerFormatDefinition/HighlightedReference': { bg: 'editor.wordHighlightBackground', fg: 'editor.wordHighlightBackground' },
   'MarkerFormatDefinition/HighlightedDefinition': { bg: 'editor.wordHighlightStrongBackground', fg: 'editor.wordHighlightStrongBackground' },
@@ -140,10 +141,13 @@ const markerItems = {
   ...Object.fromEntries(breakpointStates.map((name) => [`${name} (Enabled)`, { bg: 'editorError.background', fg: 'editor.foreground' }])),
 }
 
+// VS Code defaults to the selection color at half strength.
+const inactiveSelection = { bg: 'editor.selectionBackground', bgAlpha: 0.5, bgOpacity: 0.4 }
+
 const output = {
   'Plain Text': { bg: 'panel.background', fg: 'foreground' },
   'Selected Text': { bg: 'editor.selectionBackground', bgOpacity: 0.4 },
-  'Inactive Selected Text': { bg: 'editor.selectionHighlightBackground', bgOpacity: 0.4 },
+  'Inactive Selected Text': inactiveSelection,
 }
 
 export const editor = {
@@ -153,7 +157,7 @@ export const editor = {
   'Text Editor Text Manager Items': {
     'Plain Text': { bg: 'editor.background', fg: 'editor.foreground' },
     'Selected Text': { bg: 'editor.selectionBackground', bgOpacity: 0.4 },
-    'Inactive Selected Text': { bg: 'editor.selectionHighlightBackground', bgOpacity: 0.4 },
+    'Inactive Selected Text': inactiveSelection,
     'Indicator Margin': { bg: 'editor.background' },
     'Line Number': { fg: 'editorLineNumber.foreground' },
     'Selected Line Number': { fg: 'editorLineNumber.activeForeground' },

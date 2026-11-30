@@ -3224,7 +3224,7 @@
         <Background Type="CT_RAW" Source="FF3D434F" />
       </Color>
       <Color Name="CurrentLineActiveFormat">
-        <Background Type="CT_RAW" Source="FF3C4858" />
+        <Background Type="CT_RAW" Source="FF495B70" />
         <Foreground Type="CT_RAW" Source="FF2D333D" />
       </Color>
       <Color Name="brace matching">
@@ -3525,7 +3525,7 @@
         <Background Type="CT_RAW" Source="FF0B6DC9" />
       </Color>
       <Color Name="Inactive Selected Text">
-        <Background Type="CT_RAW" Source="FF5F6268" />
+        <Background Type="CT_RAW" Source="FF194C7F" />
       </Color>
       <Color Name="Indicator Margin">
         <Background Type="CT_RAW" Source="FF282C34" />
@@ -3549,7 +3549,7 @@
         <Background Type="CT_RAW" Source="FF0B6DC9" />
       </Color>
       <Color Name="Inactive Selected Text">
-        <Background Type="CT_RAW" Source="FF5F6268" />
+        <Background Type="CT_RAW" Source="FF194C7F" />
       </Color>
       <Color Name="OutputError">
         <Foreground Type="CT_RAW" Source="FFF81141" />
@@ -3567,7 +3567,7 @@
         <Background Type="CT_RAW" Source="FF0B6DC9" />
       </Color>
       <Color Name="Inactive Selected Text">
-        <Background Type="CT_RAW" Source="FF5F6268" />
+        <Background Type="CT_RAW" Source="FF194C7F" />
       </Color>
     </Category>
     <Category Name="Immediate Window" GUID="{6bb65c5a-2f31-4bde-9f48-8a38dc0c63e7}">
@@ -3579,7 +3579,7 @@
         <Background Type="CT_RAW" Source="FF0B6DC9" />
       </Color>
       <Color Name="Inactive Selected Text">
-        <Background Type="CT_RAW" Source="FF5F6268" />
+        <Background Type="CT_RAW" Source="FF194C7F" />
       </Color>
     </Category>
     <Category Name="Command Window" GUID="{ee1be240-4e81-4beb-8eea-54322b6b1bf5}">
@@ -3591,7 +3591,7 @@
         <Background Type="CT_RAW" Source="FF0B6DC9" />
       </Color>
       <Color Name="Inactive Selected Text">
-        <Background Type="CT_RAW" Source="FF5F6268" />
+        <Background Type="CT_RAW" Source="FF194C7F" />
       </Color>
     </Category>
     <Category Name="Package Manager Console" GUID="{f9d6bce6-c669-41db-8ee7-dd953828685b}">
@@ -3603,7 +3603,7 @@
         <Background Type="CT_RAW" Source="FF0B6DC9" />
       </Color>
       <Color Name="Inactive Selected Text">
-        <Background Type="CT_RAW" Source="FF5F6268" />
+        <Background Type="CT_RAW" Source="FF194C7F" />
       </Color>
     </Category>
     <Category Name="Editor Tooltip" GUID="{a9a5637f-b2a8-422e-8fb5-dfb4625f0111}">
@@ -3710,7 +3710,7 @@
         <Background Type="CT_RAW" Source="FF3D434F" />
       </Color>
       <Color Name="ControlStrokeSecondary">
-        <Background Type="CT_RAW" Source="FF3D434F" />
+        <Background Type="CT_RAW" Source="14C1D9FF" />
       </Color>
       <Color Name="ControlStrongFillDefault">
         <Background Type="CT_RAW" Source="35C1D9FF" />

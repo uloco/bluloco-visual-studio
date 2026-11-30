@@ -53,6 +53,19 @@ for (const variant of variants) {
     assert.equal(plain.fg, toArgb(parse(source.colors['editor.foreground'])))
   })
 
+  test(`${variant.name}: drawn highlights match VS Code`, () => {
+    const base = parse(source.colors['editor.background'])
+    const near = (stored, opacity, expected, name) => {
+      const drawn = flatten({ ...parse(`#${stored.slice(2)}`), a: opacity }, base)
+      for (const c of 'rgb') assert.ok(Math.abs(drawn[c] - expected[c]) <= 4, `${name} ${c}: ${drawn[c]} vs ${expected[c]}`)
+    }
+    const selection = parse(source.colors['editor.selectionBackground'])
+    const manager = theme['Text Editor Text Manager Items']
+    near(theme['Text Editor MEF Items'].CurrentLineActiveFormat.bg, 0.15, parse(source.colors['editor.lineHighlightBackground']), 'line')
+    near(manager['Selected Text'].bg, 0.4, flatten(selection, base), 'selection')
+    near(manager['Inactive Selected Text'].bg, 0.4, flatten({ ...selection, a: selection.a / 2 }, base), 'inactive selection')
+  })
+
   test(`${variant.name}: every Fluent color exists in the source theme`, () => {
     const palette = new Set(Object.values(source.colors).map((c) => toArgb(parse(c))))
     for (const category of ['Shell', 'ShellInternal']) {

@@ -35,7 +35,8 @@ export const shell = {
   ControlOnImageFillTertiary: 'button.secondaryBackground',
   ControlSolidFillDefault: 'dropdown.background',
   ControlStrokeDefault: 'input.border',
-  ControlStrokeSecondary: 'input.border',
+  // Drawn over the tab border when hovering its buttons, so it has to be translucent.
+  ControlStrokeSecondary: 'toolbar.hoverBackground',
   ControlStrongFillDefault: 'scrollbarSlider.activeBackground',
   ControlStrongFillDisabled: 'scrollbarSlider.background',
   ControlStrongStrokeDefault: 'tab.inactiveForeground',
