@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
-    <Identity Id="uloco.bluloco-visual-studio" Version="0.1.0" Language="en-US" Publisher="uloco" />
+    <Identity Id="uloco.bluloco-visual-studio" Version="0.1.1" Language="en-US" Publisher="Umut Topuzoğlu" />
     <DisplayName>Bluloco Theme</DisplayName>
     <Description xml:space="preserve">A fancy but yet sophisticated designer color theme, in dark and light.</Description>
     <MoreInfo>https://github.com/uloco/bluloco-visual-studio</MoreInfo>
