@@ -15,7 +15,7 @@ $exchange = Invoke-RestMethod 'https://marketplace.visualstudio.com/_apis/galler
 if (-not $exchange.credential) { throw 'The Marketplace returned no credential' }
 Write-Host "::add-mask::$($exchange.credential)"
 
-$tool = Get-ChildItem "$env:USERPROFILE/.nuget/packages/microsoft.vssdk.buildtools" -Recurse -Filter VsixPublisher.exe |
-  Select-Object -First 1
-& $tool.FullName publish -payload BlulocoTheme.vsix -publishManifest publishManifest.json -personalAccessToken $exchange.credential
+$vs = & "${env:ProgramFiles(x86)}/Microsoft Visual Studio/Installer/vswhere.exe" -latest -property installationPath
+$tool = "$vs/VSSDK/VisualStudioIntegration/Tools/Bin/VsixPublisher.exe"
+& $tool publish -payload BlulocoTheme.vsix -publishManifest publishManifest.json -personalAccessToken $exchange.credential
 exit $LASTEXITCODE
