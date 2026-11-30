@@ -1,0 +1,7 @@
+.plans/
+.DS_Store
+bin/
+obj/
+*.vsix
+.vs/
+node_modules/
