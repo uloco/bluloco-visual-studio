@@ -15,7 +15,7 @@ $exchange = Invoke-RestMethod 'https://marketplace.visualstudio.com/_apis/galler
 if (-not $exchange.credential) { throw 'The Marketplace returned no credential' }
 Write-Host "::add-mask::$($exchange.credential)"
 
-$vs = & "${env:ProgramFiles(x86)}/Microsoft Visual Studio/Installer/vswhere.exe" -latest -property installationPath
-$tool = "$vs/VSSDK/VisualStudioIntegration/Tools/Bin/VsixPublisher.exe"
+# VsixPublisher 18.12 can't load Microsoft.Identity.Client, so use the version pinned in the project.
+$tool = "$env:USERPROFILE/.nuget/packages/microsoft.vssdk.buildtools/18.11.1098/tools/vssdk/bin/VsixPublisher.exe"
 & $tool publish -payload BlulocoTheme.vsix -publishManifest publishManifest.json -personalAccessToken $exchange.credential
 exit $LASTEXITCODE

@@ -62,6 +62,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - uses: microsoft/setup-msbuild@v2
+
+      - name: Restore VsixPublisher
+        run: msbuild src/BlulocoTheme.csproj -t:Restore -v:m
+
       - name: Download release
         shell: pwsh
         env:
