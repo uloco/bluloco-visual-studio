@@ -1,17 +1,14 @@
 # Bluloco Theme for Visual Studio
 
-A fancy but yet sophisticated designer color theme for Visual Studio 2022 and 2026,
-ported from the VS Code themes
+A fancy but yet sophisticated designer color theme for Visual Studio, in dark and light.
+
+Ported from the VS Code themes
 [Bluloco Dark](https://github.com/uloco/theme-bluloco-dark) and
-[Bluloco Light](https://github.com/uloco/theme-bluloco-light).
+[Bluloco Light](https://github.com/uloco/theme-bluloco-light), with the same colors.
 
-> This port has not been checked visually in Visual Studio yet, see the [checklist](#visual-checklist).
+## Usage
 
-## Install
-
-Download the `BlulocoTheme` artifact from the latest
-[build](https://github.com/uloco/bluloco-visual-studio/actions/workflows/build.yml), unzip it, close
-Visual Studio and open the `.vsix`. Then pick **Bluloco Dark** or **Bluloco Light** under
+Install the extension, restart Visual Studio and pick **Bluloco Dark** or **Bluloco Light** under
 **Tools > Theme**.
 
 ## Syntax palette
@@ -35,38 +32,21 @@ Visual Studio and open the `.vsix`. Then pick **Bluloco Dark** or **Bluloco Ligh
 ## Differences to VS Code
 
 - Theme files only contain colors, so there are no italic variants.
-- Visual Studio ignores transparency for editor and older interface colors. Those are stored as the
-  color VS Code would show, compensated where Visual Studio blends them itself.
-- VS Code cycles through six bracket colors. Only the first three are mapped.
-- Anything without a mapping falls back to Visual Studio's own Dark or Light theme.
+- C# attributes have the color of classes, because Visual Studio doesn't tell them apart.
+- Only the first three bracket pair colors are used.
+- Anything Bluloco doesn't cover uses Visual Studio's own Dark or Light theme.
 
-## Development
+## Support
 
-The themes are generated from the VS Code themes in `source/`. Edit `scripts/mapping/`, not the
-`.vstheme` files.
+If you like this theme, please consider [sponsoring](https://github.com/sponsors/uloco) or
+[buying me a coffee](https://www.buymeacoffee.com/umipaloomi).
 
-```sh
-npm run generate  # regenerate src/*.vstheme
-npm run sync      # copy the themes from ../theme-bluloco-* and regenerate
-npm test
-```
-
-The VSIX is compiled on Windows: `msbuild src/BlulocoTheme.csproj -restore -p:Configuration=Release`
-
-## Visual checklist
-
-Check both themes, in Visual Studio 2022 and 2026:
-
-- [ ] C#, C++, XAML, Razor, HTML, CSS and JSON syntax colors
-- [ ] Selection, current line, find results, highlighted references, bracket pairs
-- [ ] Breakpoints, current statement, error and warning squiggles
-- [ ] Diff and merge views, Peek Definition
-- [ ] Title bar, menus, toolbars, tabs, status bar (idle, building, debugging)
-- [ ] Solution Explorer selection (focused and unfocused), Error List, Output
-- [ ] Buttons, text boxes, combo boxes, Options and New Project dialogs
+Found something that looks off? Please
+[open an issue](https://github.com/uloco/bluloco-visual-studio/issues).
 
 ## License
 
-[LGPL-3.0](LICENSE). The older interface colors use mapping data from Microsoft's
-[theme-converter-for-vs](https://github.com/microsoft/theme-converter-for-vs), under the
-[MIT license](data/theme-converter/LICENSE).
+[LGPL-3.0](https://github.com/uloco/bluloco-visual-studio/blob/main/LICENSE). The interface colors
+build on mapping data from Microsoft's
+[theme-converter-for-vs](https://github.com/microsoft/theme-converter-for-vs)
+([MIT](https://github.com/uloco/bluloco-visual-studio/blob/main/data/theme-converter/LICENSE)).
